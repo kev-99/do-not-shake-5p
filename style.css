@@ -1,0 +1,66 @@
+/* One parcel, one surprise. Hand-written, no build step. */
+@font-face{font-family:Titan;src:url(fonts/titan.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{color-scheme:only light;--ink:#1d1547;--blue:#2b4bd8;--red:#e8344e;--yellow:#ffcb2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--yellow);font:600 18px/1.45 Nunito,"Trebuchet MS",sans-serif}
+h1,h2{font-family:Titan,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:balance}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.defs{position:absolute}
+
+main{--room:#ffcb2e;--floor:#f5a91d;min-height:100vh;min-height:100svh;display:grid;overflow:hidden;position:relative;
+  background:linear-gradient(var(--room) 72%,var(--floor) 72%);}
+
+/* ---------- the parcel ---------- */
+.wrapped{height:100vh;height:100svh;min-height:560px;display:grid;grid-template-rows:minmax(150px,1fr) auto minmax(0,.42fr);justify-items:center;padding:24px}
+#line{align-self:center;text-align:center;font-size:clamp(38px,10.500vw,68px);max-width:12em}
+.parcel{border:0;background:none;padding:0;width:min(84vw,46svh,440px);transform-origin:50% 94%;border-radius:20px}
+.parcel svg{display:block;width:100%;overflow:visible}
+.hint{align-self:end;font-size:20px;font-weight:800;padding-bottom:8px}
+
+.paper{fill:url(#wrap0)}.ribbon{fill:#ff5a4e}.fold{fill:#c93328}.dark{fill:#1d1547;opacity:.2}.shade{fill:#1d1547;opacity:.2}
+
+.parcel svg{animation:fidget 3.200s 1.200s infinite;transform-origin:50% 94%}
+@keyframes fidget{0%,78%,100%{transform:none}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}94%{transform:rotate(1deg)}}
+.lid,.body{transform-box:view-box;transform-origin:200px 160px}
+
+/* opening: lid pops, sides drop */
+.opening svg{animation:none}
+.opening .lid{animation:pop .75s cubic-bezier(.2,.7,.5,1) both}
+.opening .body,.opening .shade{animation:drop .5s .3s ease-in both}
+@keyframes pop{30%{transform:translate(0,-60px) rotate(-6deg)}100%{transform:translate(260px,-520px) rotate(150deg);opacity:0}}
+@keyframes drop{to{transform:translateY(420px);opacity:0}}
+
+/* ---------- the voucher ---------- */
+.reveal{display:none;padding:28px 18px 34px;justify-items:center;align-content:center;gap:22px;min-height:100vh;min-height:100svh}
+.unwrapped .wrapped{display:none}
+.unwrapped .reveal{display:grid}
+.voucher{position:relative;width:min(100%,560px);padding:clamp(26px,7vw,46px) clamp(22px,7vw,50px) clamp(22px,5vw,34px);background:#fff;outline:0;text-align:center;rotate:-1.200deg;
+  box-shadow:14px 14px 0 #1d154726;animation:spring .9s cubic-bezier(.2,1.500,.4,1) both;
+  border:12px solid;border-image:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px) 12}
+@keyframes spring{from{transform:scale(.1) rotate(-24deg)}}
+.voucher h2{font-size:clamp(46px,13.500vw,78px);color:var(--red)}
+.big{font:400 clamp(23px,6.400vw,32px)/1.15 Titan,"Arial Black",sans-serif;margin:10px 0 14px;text-wrap:balance}
+.wish{margin:22px 0 14px}
+.wish label{font-weight:800;color:var(--blue)}
+.wish textarea{display:block;width:100%;height:92px;margin-top:2px;padding:0 6px;border:0;resize:none;border-radius:0;text-align:center;color:var(--ink);overflow:hidden;
+  font:600 35px/46px Caveat,cursive;background:repeating-linear-gradient(#0000 0 42px,#1d154770 42px 44px,#0000 44px 46px)}
+.wish textarea::placeholder{color:#716b94;opacity:1}
+.wish textarea:focus-visible{outline:3px solid var(--blue)}
+.love{font:600 clamp(24px,7.2vw,30px)/1.1 Caveat,cursive;margin-inline:-8px}
+.heart{font:22px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.actions>*{min-height:54px;padding:13px 24px;border:0;border-radius:16px;font-weight:800;text-decoration:none;background:var(--blue);color:#fff;box-shadow:0 5px 0 #17297f}
+.actions a{background:var(--ink);box-shadow:0 5px 0 #000}
+.actions>:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.again{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:12px}
+
+.bit{position:absolute;left:50%;top:46%;width:12px;height:18px;z-index:3;pointer-events:none;background:var(--c);animation:burst var(--t) cubic-bezier(.15,.7,.5,1) both}
+@keyframes burst{60%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
