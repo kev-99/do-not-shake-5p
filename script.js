@@ -57,6 +57,7 @@ update();
 let pack = [];
 $('idea').addEventListener('click', () => {
   if (!pack.length) pack = words('ideas').sort(() => Math.random() - .5);
+  if (pack.length > 1 && pack.at(-1) === wish.value) pack.unshift(pack.pop());   // no repeats in a row
   wish.value = pack.pop();
   update();
 });
